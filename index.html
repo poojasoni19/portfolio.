@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Pooja Soni</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">Portfolio.</a>
+        <nav class="navbar">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="skills.html">Skills</a>
+            <a href="projects.html">Project</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home">
+        <div class="home-content">
+            <h3>Hello, It's Me</h3>
+            <h1>Pooja Soni</h1>
+            <h3>And I'm a <span class="typing-text"></span></h3>
+            <p>I'm a Full-Stack Web Developer and Data Analyst passionate about building modern, responsive websites, interactive dashboards, and clean user interfaces.</p>
+
+            <div class="home-sci">
+                <a href="#"><i class='bx bxl-facebook'></i></a>
+                <a href="#"><i class='bx bxl-whatsapp'></i></a>
+                <a href="#"><i class='bx bxl-instagram'></i></a>
+                <a href="#"><i class='bx bxl-linkedin'></i></a>
+            </div>
+            <a href="about.html" class="btn-box">More About Me</a>
+        </div>
+
+        <div class="home-img">
+            <div class="img-glow">
+                <img src="photo/pooja%20Soni.jpeg" alt="Pooja Soni" onerror="this.style.border='4px solid red';">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pooja Soni | All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const roles = ["Frontend Developer", "Web Designer", "Data Analyst"];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+        const target = document.querySelector(".typing-text");
+
+        function type() {
+            const current = roles[roleIndex];
+            target.textContent = current.substring(0, charIndex);
+
+            if (!isDeleting && charIndex < current.length) {
+                charIndex++;
+                setTimeout(type, 100);
+            } else if (isDeleting && charIndex > 0) {
+                charIndex--;
+                setTimeout(type, 60);
+            } else {
+                isDeleting = !isDeleting;
+                if (!isDeleting) roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(type, 900);
+            }
+        }
+        type();
+    </script>
+
+</body>
+</html>
